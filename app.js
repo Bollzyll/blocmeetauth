@@ -6,6 +6,18 @@ const passport = require('passport');
 const authRoutes = require('./routes/authRoutes');
 const { requireAuth, checkUser } = require('./middleware/authMiddleware');
 
+const cors = require('cors');
+
+//app.use(
+  //cors({
+    //origin: [
+      //'http://localhost:7000',
+      //'https://blocmeet.vercel.app',
+    //],
+    //credentials: true,
+ // })
+//);
+
 // Initialize passport strategies
 require('./config/passport');
 
