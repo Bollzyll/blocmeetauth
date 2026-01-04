@@ -91,7 +91,7 @@ module.exports.logout_get = (req, res) => {
   res.cookie('jwt', '', { maxAge: 1 });
   res.json({ message: 'Logged out successfully' });
 };
-
+  
 // ===============================
 // --- GOOGLE AUTH SUCCESS ---
 module.exports.google_auth_success = async (req, res) => {
