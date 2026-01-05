@@ -38,7 +38,7 @@ const requireAuth = async (req, res, next) => {
   }
 };
 
-// Check current user (for templates / frontend)
+// Check current user 
 const checkUser = async (req, res, next) => {
   try {
     const token = getToken(req);

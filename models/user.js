@@ -35,7 +35,6 @@ const userSchema = new mongoose.Schema(
       },
       validate: {
         validator: function (val) {
-          // Only validate if provider is local
           if (this.provider !== 'local') return true;
           return val === this.password;
         },

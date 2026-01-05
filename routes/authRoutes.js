@@ -3,11 +3,10 @@ const router = express.Router();
 const passport = require('passport');
 const authController = require('../Controllers/authController');
 
-// --- Auth Routes ---
-// Google OAuth route — this is the link your users click
+//  Auth Routes 
 router.get(
   '/google',
-  passport.authenticate('google', { scope: ['profile', 'email'] }) // ✅ add scope here
+  passport.authenticate('google', { scope: ['profile', 'email'] }) 
 );
 
 // Signup
@@ -20,10 +19,6 @@ router.post('/login', authController.login_post);
 
 // Logout
 router.get('/logout', authController.logout_get);
-
-// ===============================
-// 🔐 SOCIAL AUTH
-// ===============================
 
 // Google OAuth
 router.get(

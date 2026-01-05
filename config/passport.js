@@ -1,13 +1,11 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const AppleStrategy = require('passport-apple');
-const User = require('../models/user'); // Make sure this points to your MongoDB User model
+const User = require('../models/user'); 
 
-// Example user serialization
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((obj, done) => done(null, obj));
 
-// Google Strategy
 passport.use(
   new GoogleStrategy(
     {
@@ -20,7 +18,6 @@ passport.use(
         let user = await User.findOne({ email: profile.emails[0].value });
 
         if (!user) {
-          // ✅ CREATE GOOGLE USER
           user = await User.create({
             fullname: profile.displayName,
             email: profile.emails[0].value,
@@ -28,12 +25,10 @@ passport.use(
             provider: 'google',
           });
         } else {
-          // ✅ FIX EXISTING USER
+          
           if (!user.googleId) {
             user.googleId = profile.id;
           }
-
-          // 🔥 THIS IS THE MISSING LINE
           user.provider = 'google';
 
           await user.save();
@@ -47,8 +42,6 @@ passport.use(
   )
 );
 
-
-// Apple Strategy (you can keep as-is)
 passport.use(
   new AppleStrategy(
     {
@@ -61,7 +54,7 @@ YOUR_PRIVATE_KEY_CONTENT
       callbackURL: '/auth/apple/callback',
     },
     (accessToken, refreshToken, idToken, profile, done) => {
-      // Find or create user in DB (same pattern as Google)
+      
       return done(null, profile);
     }
   )

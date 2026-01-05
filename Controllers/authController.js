@@ -1,15 +1,10 @@
-// backend/Controllers/authController.js
-
 const User = require('../models/user');
 const { createToken, maxAge } = require('../utils/jwt');
 
-// ===============================
-// --- SIGNUP GET ---
 module.exports.signup_get = (req, res) => {
   res.json({ message: 'Signup endpoint (POST to /auth/signup)' });
 };
 
-// --- SIGNUP POST ---
 module.exports.signup_post = async (req, res) => {
   try {
     const { fullname, email, password, confirmPassword } = req.body;
@@ -54,13 +49,13 @@ module.exports.signup_post = async (req, res) => {
   }
 };
 
-// ===============================
-// --- LOGIN GET ---
+
+//  LOGIN GET 
 module.exports.login_get = (req, res) => {
   res.json({ message: 'Login endpoint (POST to /auth/login)' });
 };
 
-// --- LOGIN POST ---
+//  LOGIN POST 
 module.exports.login_post = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -85,15 +80,13 @@ module.exports.login_post = async (req, res) => {
   }
 };
 
-// ===============================
-// --- LOGOUT GET ---
+// LOGOUT GET 
 module.exports.logout_get = (req, res) => {
   res.cookie('jwt', '', { maxAge: 1 });
   res.json({ message: 'Logged out successfully' });
 };
   
-// ===============================
-// --- GOOGLE AUTH SUCCESS ---
+//  GOOGLE AUTH SUCCESS 
 module.exports.google_auth_success = async (req, res) => {
   try {
     const user = req.user;
@@ -114,8 +107,7 @@ module.exports.google_auth_success = async (req, res) => {
   }
 };
 
-// ===============================
-// --- APPLE AUTH SUCCESS ---
+//  APPLE AUTH SUCCESS 
 module.exports.apple_auth_success = async (req, res) => {
   try {
     const user = req.user;
