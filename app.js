@@ -31,7 +31,8 @@ app.use(express.static('public'));
 app.use(checkUser);
 
 // Routes
-app.use('/auth', authRoutes);   
+app.use('/auth', authRoutes);    
+
 
 // Root route
 app.get('/', (req, res) => res.json({ message: 'Welcome to BlocMeet API!' }));
